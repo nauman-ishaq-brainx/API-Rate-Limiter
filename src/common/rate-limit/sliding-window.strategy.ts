@@ -9,7 +9,7 @@ export class SlidingWindowStrategy implements RateLimitStrategy {
 
   constructor(maxRequests: number, windowSize: number) {
     this.MAX_REQUESTS = maxRequests;
-    this.WINDOW_SIZE = windowSize;
+    this.WINDOW_SIZE = windowSize * 1000;
   }
 
   async isAllowed(key: string, req: Request): Promise<boolean> {
@@ -21,6 +21,7 @@ export class SlidingWindowStrategy implements RateLimitStrategy {
     while (timestamps.length && now - timestamps[0] > this.WINDOW_SIZE) {
       timestamps.shift();
     }
+    
 
     if (timestamps.length >= this.MAX_REQUESTS) return false;
 

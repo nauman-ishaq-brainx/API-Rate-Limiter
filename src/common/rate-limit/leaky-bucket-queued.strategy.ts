@@ -14,7 +14,7 @@ export class LeakyBucketQueuedStrategy implements RateLimitStrategy {
 
   constructor(capacity: number, leakPerSecond: number) {
     this.CAPACITY = capacity;
-    this.LEAK_INTERVAL = 1000 / leakPerSecond; // convert to ms per request
+    this.LEAK_INTERVAL = leakPerSecond * 1000; // convert to s per request
   }
 
   async isAllowed(key: string, req: Request): Promise<boolean> {
